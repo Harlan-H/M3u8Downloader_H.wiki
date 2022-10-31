@@ -9,6 +9,7 @@
 | **method** | 加密方法|否|string|支持AES-128,AES-192,AES-256|
 | **key**| 密钥|否|string|可以是十六进制字符串或者base64编码|
 |**iv**|iv|否|string|可以是纯十六进制字符串或0x开头|
+| **plugin** |插件名称|否|string|M3u8Downloader_H.*.plugin,中间的星号所代表的地址就是，如果还不明白可以看插件开发有具体介绍|
 | **headers** | 请求头 | 否 | string | 此参数只在下载时有用 |
 | **savepath** | 保存路径 | 否 | string | 最终视频保存的路径，路劲中使用 \\ 时请转义成 \\\\  |
 
@@ -56,6 +57,7 @@ print(html.text)
 | **content** | 内容 | 是 | string | m3u8文件中的内容字符串 |
 | **baseurl** | 基础地址 | 否 | string | 如果m3u8的ts地址相对路径 这里需要指明是http地址或者磁盘地址 |
 | **name** | 名称 | 否 | string | 最终的视频名称 |
+| **plugin** |插件名称|否|string|同上面的plugin用法一致|
 | **headers** | 请求头 | 否 | string | 此参数只在下载时有用，合并时无效   |
 | **savepath** | 保存地址 | 否 | string | 最终视频保存的路径，路劲中使用 \\ 时请转义成 \\\\  |
 
@@ -119,6 +121,7 @@ print(html)
 | --- | --- | --- | --- | --- |
 | **content** | json数据 | 是 | string | 发送json结构话的字符串 |
 | **name** | 名称 | 否 | string | 最终的视频名称 |
+| **plugin** |插件名称|否|string|同上面的plugin用法一致|
 | **headers** | 请求头 | 否 | string | 此参数只在下载时有用 |
 | **savepath** | 保存地址 | 否 | string | 最终视频保存的路径，路劲中使用 \\ 时请转义成 \\\\   |
 
