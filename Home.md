@@ -14,14 +14,3 @@ M3u8Downloader_H是一款基于c# .net6开发的操作简单，功能强大且�
     - 下载一个更新KB4457144   地址：http://download.windowsupdate.com/d/msdownload/update/software/secu/2018/09/windows6.1-kb4457144-x64_5ca467d42deadc2b2f4010c4a26b4a6903790dd5.msu
     - 如果上面两个步骤都做了还是不行 这边给你提供一个参考资料  [点击跳转](https://www.cnblogs.com/simadi/p/14410536.html)
 
-## 开发相关
- - 本项目不依赖任何第三方的下载器，解析器,所有下载及解析实现全部由本程序自己实现
- - 核心只使用了一个cli的库,转码采用的ffmpeg,因为本人对音视频不熟悉没有办法自己实现
-
- ### 依赖
-  ####  本项目一共使用这4个库,前3个都是针对界面的
-  - [Caliburn.Micro](https://github.com/Caliburn-Micro/Caliburn.Micro) : mvvm框架
-  - [MaterialDesignThemes](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit) : ui库
-  - [PropertyChanged.Fody](https://github.com/Fody/PropertyChanged) : 属性绑定库,此库功能非常强大,他可以自动生成NotifyOfPropertyChange相关代码
-  - [CliWrap](https://github.com/Tyrrrz/CliWrap) : 对命令行调用的封装库
-
