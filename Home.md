@@ -9,8 +9,8 @@ M3u8Downloader_H是一款基于c# .net8开发的操作简单，功能强大且�
 
 ## 环境问题
  1. 程序是64位 只支持64位系统
- 2. 如果提示安装.net8 可以自行下载安装，地址：https://dotnet.microsoft.com/zh-cn/download/dotnet/thank-you/runtime-8.0.11-windows-x64-installer
- 3. 对于win7 64用户.net8安装完成  如果出现点击程序没有任何反应(没有反应指没有任何报错也不出任何界面) 那么就需要进行第二个步骤
+ 2. 如果提示安装.net9 可以自行下载安装，地址：https://dotnet.microsoft.com/zh-cn/download/dotnet/thank-you/runtime-9.0.0-windows-x64-installer
+ 3. 对于win7 64用户.net9安装完成  如果出现点击程序没有任何反应(没有反应指没有任何报错也不出任何界面) 那么就需要进行第二个步骤
     - 下载一个更新KB4457144   地址：http://download.windowsupdate.com/d/msdownload/update/software/secu/2018/09/windows6.1-kb4457144-x64_5ca467d42deadc2b2f4010c4a26b4a6903790dd5.msu
     - 如果上面两个步骤都做了还是不行 这边给你提供一个参考资料  [点击跳转](https://www.cnblogs.com/simadi/p/14410536.html)
 
