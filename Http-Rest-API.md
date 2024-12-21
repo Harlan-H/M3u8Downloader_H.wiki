@@ -15,7 +15,7 @@
 |**iv**|iv|否|string|可以是纯十六进制字符串或0x开头|
 | **plugin** |插件名称|否|string|M3u8Downloader_H.*.plugin,中间的星号所代表的地址就是，如果还不明白可以看插件开发有具体介绍|
 | **headers** | 请求头 | 否 | string | 此参数只在下载时有用 |
-| **savepath** | 保存路径 | 否 | string | 最终视频保存的路径，路劲中使用 \\ 时请转义成 \\\\  |
+| **savepath** | 保存路径 | 否 | string | 最终视频保存的路径，路径中使用 \\ 时请转义成 \\\\  |
 
 💡 注意，headers和savepath如果不设置则使用默认值
 
