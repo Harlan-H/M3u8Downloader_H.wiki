@@ -258,10 +258,6 @@ print(html.text)
 
 
 ## 实例代码(python代码)
-
-当url是以http或https开头的地址，则自动请求下载，当是本地的m3u8地址时会解析m3u8文件中的地址是否为本地地址或者http/https的地址然后进行下载或者合并，和在界面上操作的功能是一致的，唯一不同的是接口访问是可以加headers和savepath 操作会更灵活
-加headers参数的目的：  你可能在操作多个页面进行下载 但是每个页面的referer或者cookie肯定是不一样的 加上这个 你就可以更灵活的使用  而不用受到设置中的请求头的影响
-
 ```python
 import requests
 #下载代码
