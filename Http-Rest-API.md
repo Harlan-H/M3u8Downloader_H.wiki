@@ -1,7 +1,6 @@
 # 注意
 
-*   **在使用此功能之前，请确保软件的最下面有地址，如果出现 "restapi初始化失败" 的问题，可以使用管理员重新打开一般就不会报错了**
-*   **如果你使用的“无需运行库版本”可能会无解,所以如果想使用此功能请安装运行库**
+*   **在使用此功能之前，请确保软件的最下面有地址，如果出现 win平台出现"restapi初始化失败" 的问题，可以看软件提示操作**
 
 # 通过发送请求地址下载
 
@@ -17,7 +16,7 @@
 | **method**   | 加密方法     | 否        | string | 支持AES-128,AES-192,AES-256                                    |
 | **key**      | 密钥       | 否        | string | 可以是十六进制字符串或者base64编码                                         |
 | **iv**       | iv       | 否        | string | 可以是纯十六进制字符串或0x开头                                             |
-| **plugin**   | 插件名称     | 否        | string | M3u8Downloader\_H.\*.plugin,中间的星号所代表的地址就是，如果还不明白可以看插件开发有具体介绍 |
+| **plugin**   | 插件名称     | 否        | string | 插件的key,详情看插件开发 |
 | **headers**  | 请求头      | 否        | string | 此参数只在下载时有用                                                   |
 | **savepath** | 保存路径     | 否        | string | 最终视频保存的路径，路劲中使用 \ 时请转义成 \\\\  当路径中使用/的时候程序会自动转换成\                                |
 
@@ -27,7 +26,7 @@
 
 ## 实例代码(python代码)
 
-当url是以http或https开头的地址，则自动请求下载，当是本地的m3u8地址时会解析m3u8文件中的地址是否为本地地址或者http/https的地址然后进行下载或者合并，和在界面上操作的功能是一致的，唯一不同的是接口访问是可以加headers和savepath 操作会更灵活
+当url是以http或https开头的地址，则自动请求下载，当是本地的m3u8地址时会解析m3u8文件中的地址是否为本地地址或者http/https的地址然后进行下载，和在界面上操作的功能是一致的，唯一不同的是接口访问是可以加headers和savepath 操作会更灵活
 加headers参数的目的：  你可能在操作多个页面进行下载 但是每个页面的referer或者cookie肯定是不一样的 加上这个 你就可以更灵活的使用  而不用受到设置中的请求头的影响
 
 ```python
@@ -80,10 +79,10 @@ print(html.text)
 
 ## 实例代码(python代码)
 
-这里的操作跟在界面上通过直接拖拽m3u8文件进行下载或者合并的方式是一样的
+这里的操作跟在界面上通过直接拖拽m3u8文件进行下载的方式是一样的
 
 ```python
-#合并或者下载是根据m3u8文件中的ts地址来决定
+#下载是根据m3u8文件中的ts地址来决定
 import requests
 with open("e:/desktop/index.m3u8","r") as f:
   fileData = f.read()
@@ -101,7 +100,7 @@ html = requests.post("http://127.0.0.1:65432/downloadbycontent",json={"content":
 print(html)
 
 # ts相对地址 用这个方式
-html = requests.post("http://127.0.0.1:65432/downloadbycontent",json={"content":fileData,"baseurl":"http://www.xxx.com","headers":headers,"savepath":"e:/desktop/download"})
+html = requests.post("http://127.0.0.1:65432/downloadbycontent",json={"content":fileData,"baseurl":"http://www.xxx.com","headers":headers,"savepath":"./Downloads"})
 print(html)
 ```
 
@@ -161,7 +160,7 @@ headers ={
 	'referer':'https://cn.bing.com/'
 }
 
-html = requests.post("http://127.0.0.1:65432/downloadbyjsoncontent",json={"content":content,"headers":headers,"savepath":"e:/desktop/download"})
+html = requests.post("http://127.0.0.1:65432/downloadbyjsoncontent",json={"content":content,"headers":headers,"savepath":"./Downloads"})
 print(html.text)
 ```
 
@@ -275,7 +274,7 @@ data = {
         "url":"https://www.xsdfsd.com/1.mp4",
         "filesize":15615616,  #此参数可以不填
     },
-    "savepath":"e:/desktop/download",
+    "savepath":"./Downloads",
 }
 
 #直播流用法
@@ -284,7 +283,7 @@ data = {
     "video":{
         "url":"https://www.xsdfsd.com/1.flv",
     },
-    "savepath":"e:/desktop/download",
+    "savepath":"e:/desktop/Downloads",
 }
 
 #音频视频分离用法
